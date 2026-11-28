@@ -1,0 +1,50 @@
+
+<div class="container mt-4">
+
+  <div class="row align-items-center mb-4">
+    <div class="col-8">
+      
+    </div>
+
+    <div class="col-4 text-end">
+      <button
+        mat-raised-button
+        color="accent"
+        (click)="onPostAdd()">
+        <mat-icon>add</mat-icon>
+        Add Post
+      </button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="postsArr.length > 0; else noposts">
+
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+
+        <app-post-card
+          *ngFor="let post of postsArr"
+          [postObj]="post"
+          (postUpdated)="onPostUpdated($event)"
+          (postRemoved)="onPostRemove($event)">
+        </app-post-card>
+
+      </div>
+    </div>
+
+  </ng-container>
+
+  <ng-template #noposts>
+
+    <div class="empty-state text-center">
+
+      
+      <h3>No Posts Yet!</h3>
+
+
+
+    </div>
+
+  </ng-template>
+
+</div>

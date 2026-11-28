@@ -1,0 +1,23 @@
+<mat-dialog-content>
+  {{ data.message }}
+</mat-dialog-content>
+
+<mat-dialog-actions class="d-flex justify-content-between">
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="cancel()">
+    No
+  </button>
+
+  <button
+    mat-raised-button
+    color="warn"
+    type="button"
+    (click)="confirm()">
+    Yes
+  </button>
+
+</mat-dialog-actions>
