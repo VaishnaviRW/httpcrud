@@ -1,6 +1,6 @@
 
 export interface Ipost{
-    id?: string,
+    _id?: string,
     title:string,
     content:string,
     userId:string

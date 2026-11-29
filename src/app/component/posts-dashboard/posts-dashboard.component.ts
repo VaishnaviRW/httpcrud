@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+////import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Ipost } from 'src/app/model/posts';
 import { PostsService } from 'src/app/service/posts.service';
 import { PostFormComponent } from '../post-form/post-form.component';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-posts-dashboard',
@@ -26,19 +27,17 @@ export class PostsDashboardComponent implements OnInit {
     this.getposts();
   }
 
-  getposts() {
-    this._postservice.fetchposts()
-      .subscribe({
-        next: res => {
-          this.postsArr = res;
-          console.log(res);
-        },
-        error: err => {
-          console.log(err);
-          this.showSnackbar('Could not load posts. Please try again.', 'Close');
-        }
-      });
-  }
+  getposts(): void {
+  this._postservice.fetchposts().subscribe({
+    next: (res) => {
+      this.postsArr = res.data;
+      console.log('Posts received:', res);
+    },
+    error: (err) => {
+      console.log('Firebase GET Error:', err);
+    }
+  });
+}
 
   onPostAdd() {
 
@@ -61,7 +60,7 @@ export class PostsDashboardComponent implements OnInit {
   }
 
   onPostUpdated(updatedPost: Ipost) {
-    const index = this.postsArr.findIndex(post => post.id === updatedPost.id);
+    const index = this.postsArr.findIndex(post => post._id === updatedPost._id);
     if (index !== -1) {
       this.postsArr[index] = updatedPost;
       this.showSnackbar('Post updated successfully...!~!.');
@@ -73,7 +72,7 @@ export class PostsDashboardComponent implements OnInit {
     .subscribe({
       next: () => {
         this.postsArr = this.postsArr
-        .filter(post => post.id !== id);
+        .filter(post => post._id !== id);
         this.showSnackbar(' this Post is removed successfully..!!!.');
       },
       error: err => {

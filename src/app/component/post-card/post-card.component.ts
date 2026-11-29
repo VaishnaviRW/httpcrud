@@ -39,13 +39,13 @@ export class PostCardComponent implements OnInit {
   }
 
   onRemove() {
-    if (!this.postObj.id) return;
+    if (!this.postObj._id) return;
 
     this._matdialog.open(GetConfirmationComponent, {
       width: '350px',
       data: { message: `Are you sure you want to remove "${this.postObj.title}"?` }
     }).afterClosed().pipe(
       filter((confirmed: boolean | undefined) => confirmed === true)
-    ).subscribe(() => this.postRemoved.emit(this.postObj.id!));
+    ).subscribe(() => this.postRemoved.emit(this.postObj._id!));
   }
 }

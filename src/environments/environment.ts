@@ -4,8 +4,9 @@
 
 export const environment = {
   production: false,
-  BASE_URL:'https://fir-crud-1c844-default-rtdb.firebaseio.com/posts'
+  // BASE_URL: 'https://fir-crud-1c844-default-rtdb.firebaseio.com'
 
+  BASE_URL : 'https://backend-crud-beryl.vercel.app/api'
 };
 
 /*

@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { log } from 'console';
 import { Ipost } from 'src/app/model/posts';
 import { PostsService } from 'src/app/service/posts.service';
 
@@ -81,7 +82,7 @@ export class PostFormComponent implements OnInit {
             console.log(res);
 
             // Close dialog after successful API response
-            this._matDilgRef.close({...post,id:res.name});
+            this._matDilgRef.close(res.data);
           },
           error: err => {
             
@@ -96,12 +97,13 @@ export class PostFormComponent implements OnInit {
     if(this.postForm.invalid){
       this.postForm.markAllAsTouched()
     }else{
-      let updatedpost:Ipost={...this.postForm.value,id:this.editPost.id}
+      console.log(this.editPost)
+      let updatedpost:Ipost={...this.postForm.value,_id:this.editPost._id}
       this._postservice.updatepost(updatedpost)
       .subscribe({
         next:res=>{
           console.log(res);
-          this._matDilgRef.close(updatedpost)
+          this._matDilgRef.close(res.data)
         },
         error:err=>{
           console.log(err)

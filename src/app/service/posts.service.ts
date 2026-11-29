@@ -8,52 +8,50 @@ import { Ipost } from '../model/posts';
   providedIn: 'root'
 })
 export class PostsService {
+  [x: string]: any;
 
-  private readonly BASE_URL: string = environment.BASE_URL;
-  private readonly POST_URL: string = `${this.BASE_URL}/posts.json`;
+  // private readonly BASE_URL: string = environment.BASE_URL.replace(/\/+$/, '');
+  private readonly BASE_URL =
+  'https://backend-crud-beryl.vercel.app/api';
+  
+
+  private readonly POST_URL =
+  `${this.BASE_URL}/todos`;
+  _postservice: any;
+  postsArr: Ipost[] = [];
 
   constructor(
     private _http: HttpClient
   ) { }
 
   // GET ALL
-  fetchposts(): Observable<Ipost[]> {
-    return this._http.get<any>(this.POST_URL)
-      .pipe(
-        map((obj: any) => {
-          let postsArr: Array<Ipost> = [];
+  
+// GET ALL POSTS
+fetchposts(): Observable<any> {
+  return this._http.get<any>(this.POST_URL)
+    
+}
 
-          for (const key in obj) {
-            postsArr.push({
-              ...obj[key],
-              id: key
-            });
-          }
-
-          return postsArr;
-        })
-      );
-  }
 
 
 
   // CREATE POSTS
 
-  createposts(post:Ipost):Observable<{name:string}>{
+  createposts(post:Ipost):Observable<any>{
     return this._http.post<any>(this.POST_URL, post)
   }
 
   // UPDATE POSTS
 
-  updatepost(updatedpost:Ipost):Observable<Ipost>{
-    const UPDATE_URL=`${this.BASE_URL}/posts/${updatedpost.id}.json`;
-    const { id, ...postData } = updatedpost;
-    return this._http.patch<Ipost>(UPDATE_URL,postData)
+  updatepost(updatedpost:Ipost):Observable<any>{
+    const UPDATE_URL=`${this.BASE_URL}/todos/${updatedpost._id}`;
+   
+    return this._http.put<any>(UPDATE_URL,updatedpost)
   }
 
   // DELETE POSTS
   deletepost(id: string): Observable<any> {
-    return this._http.delete(`${this.BASE_URL}/posts/${id}.json`);
+    return this._http.delete(`${this.BASE_URL}/todos/${id}`);
   }
 
 }
