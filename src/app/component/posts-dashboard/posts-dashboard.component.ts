@@ -63,7 +63,7 @@ export class PostsDashboardComponent implements OnInit {
     const index = this.postsArr.findIndex(post => post._id === updatedPost._id);
     if (index !== -1) {
       this.postsArr[index] = updatedPost;
-      this.showSnackbar('Post updated successfully...!~!.');
+      this.showSnackbar('Post updated successfully....');
     }
   }
 

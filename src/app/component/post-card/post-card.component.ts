@@ -43,7 +43,8 @@ export class PostCardComponent implements OnInit {
 
     this._matdialog.open(GetConfirmationComponent, {
       width: '350px',
-      data: { message: `Are you sure you want to remove "${this.postObj.title}"?` }
+      data:
+      { message: `Are you sure you want to remove "${this.postObj.title}"?` }
     }).afterClosed().pipe(
       filter((confirmed: boolean | undefined) => confirmed === true)
     ).subscribe(() => this.postRemoved.emit(this.postObj._id!));
